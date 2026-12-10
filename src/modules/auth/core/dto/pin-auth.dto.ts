@@ -20,10 +20,12 @@ export class VerifyPinDto {
 }
 
 export class RefreshTokenDto {
-  @ApiProperty({ description: 'Refresh token returned on login' })
+  @ApiPropertyOptional({
+    description: 'Optional fallback refresh token (automatically read from HttpOnly Refresh cookie)',
+  })
   @IsString()
-  @IsNotEmpty()
-  refresh_token: string;
+  @IsOptional()
+  refresh_token?: string;
 }
 
 export class OfflineApproverDto {

@@ -16,7 +16,7 @@ import { PinUtil } from '@common/utils/pin.util';
 import { PERMISSIONS } from '@common/constants/permissions.constant';
 import { LoginDto } from './core/dto/login.dto';
 import { RegisterDto } from './core/dto/register.dto';
-import { AuthResponseDto } from './core/dto/auth-response.dto';
+import { AuthResponseDto, AuthTokensResult } from './core/dto/auth-response.dto';
 import { OfflineApproverDto } from './core/dto/pin-auth.dto';
 import { JwtPayload } from './core/interfaces/jwt-payload.interface';
 
@@ -52,7 +52,7 @@ export class AuthService {
     },
     permissions: string[],
     deviceId?: string,
-  ): Promise<AuthResponseDto> {
+  ): Promise<AuthTokensResult> {
     const payload: JwtPayload = {
       userId: user.id,
       email: user.email,
@@ -106,7 +106,7 @@ export class AuthService {
     };
   }
 
-  async login(loginDto: LoginDto, deviceId?: string): Promise<AuthResponseDto> {
+  async login(loginDto: LoginDto, deviceId?: string): Promise<AuthTokensResult> {
     const { email, password } = loginDto;
 
     const user = await this.prisma.user.findUnique({
@@ -144,7 +144,7 @@ export class AuthService {
     return this.issueTokens(user, permissions, deviceId);
   }
 
-  async refresh(refreshToken: string, deviceId?: string): Promise<AuthResponseDto> {
+  async refresh(refreshToken: string, deviceId?: string): Promise<AuthTokensResult> {
     const refreshSecret = this.configService.get<string>('jwt.refreshSecret');
     let decoded: { userId: number; type?: string };
 
@@ -277,7 +277,22 @@ export class AuthService {
       (pp) => pp.permission.name,
     );
 
-    return this.issueTokens(user, permissions);
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        station: user.station,
+        has_pin: Boolean(user.pin_hash),
+        position: {
+          id: user.position.id,
+          code: user.position.code,
+          name: user.position.name,
+        },
+        permissions,
+      },
+    };
   }
 
   async getOfflineApprovers(): Promise<OfflineApproverDto[]> {

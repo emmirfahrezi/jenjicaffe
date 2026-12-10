@@ -7,9 +7,11 @@ import {
   HttpCode,
   HttpStatus,
   UseGuards,
+  Req,
   Res,
+  UnauthorizedException,
 } from '@nestjs/common';
-import { Response } from 'express';
+import { Request, Response } from 'express';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { AuthService } from '../../auth.service';
 import { LoginDto } from '../../core/dto/login.dto';
@@ -35,10 +37,41 @@ import { JwtPayload } from '../../core/interfaces/jwt-payload.interface';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  private setAuthCookies(res: Response, accessToken: string, refreshToken: string) {
+    const isProduction = process.env.NODE_ENV === 'production';
+
+    res.cookie('Authentication', accessToken, {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    res.cookie('Refresh', refreshToken, {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: 'lax',
+      maxAge: 30 * 24 * 60 * 60 * 1000,
+    });
+  }
+
+  private clearAuthCookies(res: Response) {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const expiredCookieOptions = {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: 'lax' as const,
+      expires: new Date(0),
+    };
+
+    res.cookie('Authentication', '', expiredCookieOptions);
+    res.cookie('Refresh', '', expiredCookieOptions);
+  }
+
   @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'User login (returns Bearer token & sets HttpOnly cookie)' })
+  @ApiOperation({ summary: 'User login (sets HttpOnly Authentication & Refresh cookies)' })
   @ApiHeader({ name: 'x-device-id', required: false, description: 'POS PWA device identifier' })
   @ApiSuccessResponse(AuthResponseDto)
   @ApiResponse({ status: 401, description: 'Invalid credentials' })
@@ -47,36 +80,35 @@ export class AuthController {
     @Headers('x-device-id') deviceId: string | undefined,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AuthResponseDto> {
-    const authResponse = await this.authService.login(loginDto, deviceId);
-    res.cookie('Authentication', authResponse.access_token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-    return authResponse;
+    const { access_token, refresh_token, user } = await this.authService.login(loginDto, deviceId);
+    this.setAuthCookies(res, access_token, refresh_token);
+    return { user };
   }
 
   @Public()
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Rotate refresh token and issue a fresh access token' })
+  @ApiOperation({ summary: 'Rotate refresh token from HttpOnly cookie and issue fresh cookies' })
   @ApiHeader({ name: 'x-device-id', required: false, description: 'POS PWA device identifier' })
   @ApiSuccessResponse(AuthResponseDto)
   @ApiResponse({ status: 401, description: 'Invalid or revoked refresh token' })
   async refresh(
-    @Body() body: RefreshTokenDto,
+    @Req() req: Request,
+    @Body() body: RefreshTokenDto | undefined,
     @Headers('x-device-id') deviceId: string | undefined,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AuthResponseDto> {
-    const authResponse = await this.authService.refresh(body.refresh_token, deviceId);
-    res.cookie('Authentication', authResponse.access_token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-    return authResponse;
+    const refreshToken = req.cookies?.Refresh || body?.refresh_token;
+    if (!refreshToken) {
+      throw new UnauthorizedException('Refresh token is required');
+    }
+
+    const { access_token, refresh_token, user } = await this.authService.refresh(
+      refreshToken,
+      deviceId,
+    );
+    this.setAuthCookies(res, access_token, refresh_token);
+    return { user };
   }
 
   @Post('register')
@@ -122,17 +154,14 @@ export class AuthController {
   @ApiResponse({ status: 200, description: 'Logout successful' })
   async logout(
     @GetUser() user: JwtPayload,
+    @Req() req: Request,
     @Headers('x-device-id') deviceId: string | undefined,
-    @Body() body: Partial<RefreshTokenDto> | undefined,
+    @Body() body: RefreshTokenDto | undefined,
     @Res({ passthrough: true }) res: Response,
   ) {
-    await this.authService.logout(user.userId, body?.refresh_token, deviceId);
-    res.cookie('Authentication', '', {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      expires: new Date(0),
-    });
+    const refreshToken = req.cookies?.Refresh || body?.refresh_token;
+    await this.authService.logout(user.userId, refreshToken, deviceId);
+    this.clearAuthCookies(res);
     return { message: 'Logout successful' };
   }
 }

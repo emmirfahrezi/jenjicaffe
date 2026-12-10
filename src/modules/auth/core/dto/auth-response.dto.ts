@@ -1,13 +1,7 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { Station } from '@prisma/client';
 
 export class AuthResponseDto {
-  @ApiProperty()
-  access_token: string;
-
-  @ApiPropertyOptional()
-  refresh_token?: string;
-
   @ApiProperty()
   user: {
     id: number;
@@ -23,4 +17,9 @@ export class AuthResponseDto {
     };
     permissions: string[];
   };
+}
+
+export interface AuthTokensResult extends AuthResponseDto {
+  access_token: string;
+  refresh_token: string;
 }
