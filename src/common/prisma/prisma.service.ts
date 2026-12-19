@@ -8,13 +8,12 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   private readonly logger = new Logger(PrismaService.name);
 
   constructor() {
-    const connectionString = process.env.DATABASE_URL;
+    const connectionString =
+      process.env.DATABASE_URL ||
+      'postgresql://postgres:postgres@localhost:5432/jenjicaffe?schema=public';
     const isLocalHost =
-      !connectionString ||
-      connectionString.includes('localhost') ||
-      connectionString.includes('127.0.0.1');
+      connectionString.includes('localhost') || connectionString.includes('127.0.0.1');
     const schema = (() => {
-      if (!connectionString) return undefined;
       try {
         return new URL(connectionString).searchParams.get('schema') || undefined;
       } catch {
@@ -23,6 +22,14 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     })();
     const pool = new Pool({
       connectionString,
+      connectionTimeoutMillis: 5000,
+      ...(process.env.VERCEL
+        ? {
+            idleTimeoutMillis: 0,
+            allowExitOnIdle: true,
+            max: 1,
+          }
+        : {}),
       ssl: isLocalHost ? undefined : { rejectUnauthorized: false },
     });
     const adapter = new PrismaPg(pool as any, schema ? { schema } : undefined);
@@ -37,6 +44,22 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   }
 
   async onModuleInit() {
+    if (process.env.VERCEL) {
+      if (
+        !process.env.DATABASE_URL ||
+        process.env.DATABASE_URL.includes('localhost') ||
+        process.env.DATABASE_URL.includes('127.0.0.1')
+      ) {
+        this.logger.warn(
+          '⚠️ DATABASE_URL is not set or points to localhost on Vercel. Database queries will fail until a cloud PostgreSQL DATABASE_URL is provided in Vercel settings.',
+        );
+        return;
+      }
+      // Lazy connect on first query to avoid cold-start timeouts on Vercel serverless
+      this.logger.log('✅ Prisma Service Initialized (serverless mode)');
+      return;
+    }
+
     await this.$connect();
     this.logger.log('✅ Database connected successfully');
 
@@ -51,8 +74,12 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
   }
 
   async onModuleDestroy() {
-    await this.$disconnect();
-    this.logger.log('Database disconnected');
+    try {
+      await this.$disconnect();
+      this.logger.log('Database disconnected');
+    } catch (error: any) {
+      this.logger.error(`Database disconnect error: ${error.message}`);
+    }
   }
 
   async cleanDatabase() {

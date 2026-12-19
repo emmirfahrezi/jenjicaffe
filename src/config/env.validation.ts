@@ -9,13 +9,15 @@ export const validationSchema = Joi.object({
   APP_NAME: Joi.string().default('jenjicafe'),
 
   // Database
-  DATABASE_URL: Joi.string().required(),
-  DIRECT_URL: Joi.string().optional().allow(''),
+  DATABASE_URL: Joi.string().allow('').default(''),
+  DIRECT_URL: Joi.string().optional().allow('').default(''),
 
   // JWT
-  JWT_SECRET: Joi.string().required(),
+  JWT_SECRET: Joi.string().default('jenjicafe-super-secret-jwt-key-change-this-in-production'),
   JWT_EXPIRATION: Joi.string().default('7d'),
-  JWT_REFRESH_SECRET: Joi.string().required(),
+  JWT_REFRESH_SECRET: Joi.string().default(
+    'jenjicafe-super-secret-refresh-key-change-this-in-production',
+  ),
   JWT_REFRESH_EXPIRATION: Joi.string().default('30d'),
 
   // CORS
