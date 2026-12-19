@@ -9,8 +9,24 @@ import { seedPermissions } from './data/permission.seed';
 import { seedUsers } from './data/user.seed';
 import { seedCafeMaster } from './data/cafe-master.seed';
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-const adapter = new PrismaPg(pool as any);
+const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL;
+const isLocalHost =
+  !connectionString ||
+  connectionString.includes('localhost') ||
+  connectionString.includes('127.0.0.1');
+const schema = (() => {
+  if (!connectionString) return undefined;
+  try {
+    return new URL(connectionString).searchParams.get('schema') || undefined;
+  } catch {
+    return undefined;
+  }
+})();
+const pool = new Pool({
+  connectionString,
+  ssl: isLocalHost ? undefined : { rejectUnauthorized: false },
+});
+const adapter = new PrismaPg(pool as any, schema ? { schema } : undefined);
 const prisma = new PrismaClient({ adapter });
 
 async function main() {

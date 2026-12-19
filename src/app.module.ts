@@ -1,5 +1,6 @@
 import { APP_GUARD, APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { validationSchema } from './config/env.validation';
+import cloudinaryConfig from './config/cloudinary.config';
 import databaseConfig from './config/database.config';
 import swaggerConfig from './config/swagger.config';
 import { ConfigModule } from '@nestjs/config';
@@ -33,6 +34,7 @@ import { AiAlertsModule } from './modules/ai-alerts/ai-alerts.module';
 import { InventoryModule } from './modules/inventory/inventory.module';
 import { PurchasingModule } from './modules/purchasing/purchasing.module';
 import { ReportsModule } from './modules/reports/reports.module';
+import { UploadsModule } from './modules/uploads/uploads.module';
 
 @Module({
   imports: [
@@ -40,7 +42,7 @@ import { ReportsModule } from './modules/reports/reports.module';
     ConfigModule.forRoot({
       isGlobal: true,
       validationSchema,
-      load: [appConfig, databaseConfig, jwtConfig, swaggerConfig],
+      load: [appConfig, databaseConfig, jwtConfig, swaggerConfig, cloudinaryConfig],
     }),
 
     // Common modules
@@ -62,6 +64,7 @@ import { ReportsModule } from './modules/reports/reports.module';
     InventoryModule,
     PurchasingModule,
     ReportsModule,
+    UploadsModule,
     HealthModule,
   ],
   providers: [

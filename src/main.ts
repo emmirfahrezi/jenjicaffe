@@ -18,8 +18,12 @@ async function bootstrap() {
   const port = configService.get<number>('app.port');
 
   // Enable CORS
+  const parsedCorsOrigin =
+    !corsOrigin || corsOrigin === '*'
+      ? true
+      : corsOrigin.split(',').map((origin) => origin.trim());
   app.enableCors({
-    origin: corsOrigin,
+    origin: parsedCorsOrigin,
     credentials: true,
   });
 
@@ -62,6 +66,7 @@ async function bootstrap() {
       .addTag('Public Web & SEO', 'Landing Page, Biru Statement Theme, Public Menu & Table QR endpoints')
       .addTag('Tables & Zones', 'Floor plan tables, Smoking/Non-Smoking zones & QR tokens')
       .addTag('Menus & Limited Stock', 'Menu categories, items & station-scoped limited stock restock')
+      .addTag('Uploads (Cloudinary)', 'Image uploads & deletion via Cloudinary (menus, receipts, general)')
       .addTag('Cashier Shifts (Modal 200rb)', 'Open/Close shift, Modal Rp 200.000 float & cash reconciliation')
       .addTag('POS Orders & Open Bill', 'Pay First, Open Bill add-ons, move table & transaction history')
       .addTag('Payments & Webhooks', 'Midtrans Core API QRIS Dinamis webhook callback')
@@ -76,8 +81,19 @@ async function bootstrap() {
       .build();
 
     const document = SwaggerModule.createDocument(app, config);
+    const swaggerCdnAssets = process.env.VERCEL
+      ? {
+          customCssUrl:
+            'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css',
+          customJs: [
+            'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-bundle.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui-standalone-preset.min.js',
+          ],
+        }
+      : {};
     SwaggerModule.setup(swaggerPath, app, document, {
       useGlobalPrefix: true,
+      ...swaggerCdnAssets,
       swaggerOptions: {
         persistAuthorization: true,
         defaultModelsExpandDepth: -1,

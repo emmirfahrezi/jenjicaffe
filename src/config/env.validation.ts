@@ -6,10 +6,11 @@ export const validationSchema = Joi.object({
     .valid('development', 'production', 'test', 'staging')
     .default('development'),
   PORT: Joi.number().default(3000),
-  APP_NAME: Joi.string().required(),
+  APP_NAME: Joi.string().default('jenjicafe'),
 
   // Database
   DATABASE_URL: Joi.string().required(),
+  DIRECT_URL: Joi.string().optional().allow(''),
 
   // JWT
   JWT_SECRET: Joi.string().required(),
@@ -26,7 +27,7 @@ export const validationSchema = Joi.object({
 
   // Swagger
   SWAGGER_ENABLED: Joi.boolean().default(true),
-  SWAGGER_PATH: Joi.string().default('api-docs'),
+  SWAGGER_PATH: Joi.string().default('docs'),
 
   // Redis / BullMQ (Optional until AI worker enabled)
   REDIS_URL: Joi.string().optional().allow(''),
@@ -38,4 +39,10 @@ export const validationSchema = Joi.object({
 
   // Gemini AI (Warning Stok BE -> AI)
   GEMINI_API_KEY: Joi.string().optional().allow(''),
+
+  // Cloudinary (Image Uploads)
+  CLOUDINARY_URL: Joi.string().optional().allow(''),
+  CLOUDINARY_CLOUD_NAME: Joi.string().optional().allow(''),
+  CLOUDINARY_API_KEY: Joi.string().optional().allow(''),
+  CLOUDINARY_API_SECRET: Joi.string().optional().allow(''),
 });
