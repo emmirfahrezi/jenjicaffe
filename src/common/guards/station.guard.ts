@@ -1,9 +1,9 @@
 import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Station } from '@prisma/client';
-import { STATIONS_KEY } from '@common/decorators/stations.decorator';
-import { IS_PUBLIC_KEY } from '@common/decorators/public.decorator';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { STATIONS_KEY } from '../decorators/stations.decorator';
+import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
+import { JwtPayload } from '../../modules/auth/core/interfaces/jwt-payload.interface';
 
 @Injectable()
 export class StationGuard implements CanActivate {

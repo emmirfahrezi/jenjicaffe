@@ -22,13 +22,13 @@ import {
   RefreshTokenDto,
   VerifyPinDto,
 } from '../../core/dto/pin-auth.dto';
-import { Public } from '@common/decorators/public.decorator';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { GetUser } from '@common/decorators/get-user.decorator';
-import { ApiSuccessResponse } from '@common/decorators/api-response.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
+import { Public } from '../../../../common/decorators/public.decorator';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { GetUser } from '../../../../common/decorators/get-user.decorator';
+import { ApiSuccessResponse } from '../../../../common/decorators/api-response.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
 import { JwtPayload } from '../../core/interfaces/jwt-payload.interface';
 
 @ApiTags('Authentication')

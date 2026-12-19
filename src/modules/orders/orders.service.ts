@@ -21,11 +21,11 @@ import {
   TableStatus,
 } from '@prisma/client';
 import * as crypto from 'crypto';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { CafeUtil } from '@common/utils/cafe.util';
-import { AuditService } from '@modules/audit/audit.service';
-import { PaymentsService } from '@modules/payments/payments.service';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { CafeUtil } from '../../common/utils/cafe.util';
+import { AuditService } from '../audit/audit.service';
+import { PaymentsService } from '../payments/payments.service';
+import { JwtPayload } from '../auth/core/interfaces/jwt-payload.interface';
 import {
   AddOrderItemsDto,
   CreatePosOrderDto,

@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { UploadsModule } from '@modules/uploads/uploads.module';
+import { UploadsModule } from '../uploads/uploads.module';
 import { MenusService } from './menus.service';
 import { MenuUploadService } from './menu-upload.service';
 import { MenusController } from './controllers/v1/menus.controller';

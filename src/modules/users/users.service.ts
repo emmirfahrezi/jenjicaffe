@@ -4,9 +4,9 @@ import {
   ConflictException,
   BadRequestException,
 } from '@nestjs/common';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { PasswordUtil } from '@common/utils/password.util';
-import { PinUtil } from '@common/utils/pin.util';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { PasswordUtil } from '../../common/utils/password.util';
+import { PinUtil } from '../../common/utils/pin.util';
 import { CreateUserDto } from './core/dto/create-user.dto';
 import { UpdateUserDto } from './core/dto/update-user.dto';
 import { ChangePositionDto } from './core/dto/change-position.dto';
@@ -14,7 +14,7 @@ import { ManagePermissionsDto } from './core/dto/manage-permissions.dto';
 import { UserQueryDto } from './core/dto/user-query.dto';
 import { UserEntity } from './core/entities/user.entity';
 import { UserTransformHelper } from './core/helpers/user-transform.helper';
-import { PaginatedResponseDto } from '@common/dto/pagination.dto';
+import { PaginatedResponseDto } from '../../common/dto/pagination.dto';
 
 @Injectable()
 export class UsersService {

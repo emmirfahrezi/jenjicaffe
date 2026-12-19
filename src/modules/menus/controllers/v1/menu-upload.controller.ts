@@ -21,16 +21,16 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { memoryStorage } from 'multer';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { GetUser } from '@common/decorators/get-user.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { GetUser } from '../../../../common/decorators/get-user.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
+import { JwtPayload } from '../../../auth/core/interfaces/jwt-payload.interface';
 import {
   ALLOWED_IMAGE_MIME_TYPES,
   MAX_IMAGE_FILE_SIZE_BYTES,
-} from '@modules/uploads/cloudinary.service';
+} from '../../../uploads/cloudinary.service';
 import { MenuUploadService } from '../../menu-upload.service';
 
 @ApiTags('Menus & Limited Stock')

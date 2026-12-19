@@ -3,8 +3,8 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { Station } from '@prisma/client';
 import { AuthService } from './auth.service';
-import { PinUtil } from '@common/utils/pin.util';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
+import { PinUtil } from '../../common/utils/pin.util';
+import { PERMISSIONS } from '../../common/constants/permissions.constant';
 
 describe('AuthService (PIN Authorization & Offline Approvers)', () => {
   let service: AuthService;

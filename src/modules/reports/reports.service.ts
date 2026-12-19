@@ -10,10 +10,10 @@ import {
   TableStatus,
   VoidStockAction,
 } from '@prisma/client';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { CafeUtil } from '@common/utils/cafe.util';
-import { PurchasingService } from '@modules/purchasing/purchasing.service';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { CafeUtil } from '../../common/utils/cafe.util';
+import { PurchasingService } from '../purchasing/purchasing.service';
+import { JwtPayload } from '../auth/core/interfaces/jwt-payload.interface';
 
 @Injectable()
 export class ReportsService {

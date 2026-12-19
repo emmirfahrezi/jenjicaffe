@@ -19,9 +19,9 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { memoryStorage } from 'multer';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { ApiSuccessResponse } from '@common/decorators/api-response.decorator';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { ApiSuccessResponse } from '../../../../common/decorators/api-response.decorator';
 import {
   ALLOWED_IMAGE_MIME_TYPES,
   CloudinaryService,

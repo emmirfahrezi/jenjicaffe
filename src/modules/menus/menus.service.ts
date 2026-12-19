@@ -6,9 +6,9 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { InventoryItemType, Prisma, Station, StockMovementType } from '@prisma/client';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { AuditService } from '@modules/audit/audit.service';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
+import { JwtPayload } from '../auth/core/interfaces/jwt-payload.interface';
 import {
   CreateMenuCategoryDto,
   CreateMenuItemDto,

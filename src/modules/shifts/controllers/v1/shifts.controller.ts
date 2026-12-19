@@ -13,12 +13,12 @@ import { ApiBearerAuth, ApiHeader, ApiOperation, ApiQuery, ApiTags } from '@nest
 import { ShiftStatus } from '@prisma/client';
 import { ShiftsService } from '../../shifts.service';
 import { CloseShiftDto, OpenShiftDto, PettyCashOutDto } from '../../core/dto/shift.dto';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { GetUser } from '@common/decorators/get-user.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { GetUser } from '../../../../common/decorators/get-user.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
+import { JwtPayload } from '../../../auth/core/interfaces/jwt-payload.interface';
 
 @ApiTags('Cashier Shifts (Modal 200rb)')
 @ApiBearerAuth()

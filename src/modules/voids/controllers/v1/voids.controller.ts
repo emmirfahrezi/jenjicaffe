@@ -13,12 +13,12 @@ import { ApiBearerAuth, ApiHeader, ApiOperation, ApiQuery, ApiTags } from '@nest
 import { VoidStockAction } from '@prisma/client';
 import { VoidsService } from '../../voids.service';
 import { ExecuteVoidDto } from '../../core/dto/void.dto';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { GetUser } from '@common/decorators/get-user.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { GetUser } from '../../../../common/decorators/get-user.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
+import { JwtPayload } from '../../../auth/core/interfaces/jwt-payload.interface';
 
 @ApiTags('Void Authorization (PIN) & Void Stock')
 @ApiBearerAuth()

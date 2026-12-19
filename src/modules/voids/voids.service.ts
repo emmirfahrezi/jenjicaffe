@@ -19,12 +19,12 @@ import {
   VoidStockAction,
 } from '@prisma/client';
 import * as crypto from 'crypto';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { CafeUtil } from '@common/utils/cafe.util';
-import { AuthService } from '@modules/auth/auth.service';
-import { AuditService } from '@modules/audit/audit.service';
-import { OrdersService } from '@modules/orders/orders.service';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { CafeUtil } from '../../common/utils/cafe.util';
+import { AuthService } from '../auth/auth.service';
+import { AuditService } from '../audit/audit.service';
+import { OrdersService } from '../orders/orders.service';
+import { JwtPayload } from '../auth/core/interfaces/jwt-payload.interface';
 import { ExecuteVoidDto } from './core/dto/void.dto';
 
 @Injectable()

@@ -1,10 +1,10 @@
 import { Controller, Get, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { AuditService } from '../../audit.service';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
 
 @ApiTags('Audit Trail')
 @ApiBearerAuth()

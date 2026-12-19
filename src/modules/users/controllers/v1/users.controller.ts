@@ -14,21 +14,21 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiCookieAuth, ApiParam } from '@nestjs/swagger';
 import { UsersService } from '../../users.service';
-import { CreateUserDto } from '@modules/users/core/dto/create-user.dto';
-import { UpdateUserDto } from '@modules/users/core/dto/update-user.dto';
-import { ChangePositionDto } from '@modules/users/core/dto/change-position.dto';
-import { ManagePermissionsDto } from '@modules/users/core/dto/manage-permissions.dto';
-import { UserQueryDto } from '@modules/users/core/dto/user-query.dto';
+import { CreateUserDto } from '../../core/dto/create-user.dto';
+import { UpdateUserDto } from '../../core/dto/update-user.dto';
+import { ChangePositionDto } from '../../core/dto/change-position.dto';
+import { ManagePermissionsDto } from '../../core/dto/manage-permissions.dto';
+import { UserQueryDto } from '../../core/dto/user-query.dto';
 import { UserEntity } from '../../core/entities/user.entity';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
 import {
   ApiSuccessResponse,
   ApiSuccessArrayResponse,
-} from '@common/decorators/api-response.decorator';
-import { PaginatedResponseDto } from '@common/dto/pagination.dto';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
+} from '../../../../common/decorators/api-response.decorator';
+import { PaginatedResponseDto } from '../../../../common/dto/pagination.dto';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
 
 @ApiTags('Users')
 @Controller({ path: 'users', version: '1' })

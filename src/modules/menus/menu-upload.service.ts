@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { AuditService } from '@modules/audit/audit.service';
-import { CloudinaryService } from '@modules/uploads/cloudinary.service';
-import { UploadFolder } from '@modules/uploads/core/dto/upload.dto';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
+import { CloudinaryService } from '../uploads/cloudinary.service';
+import { UploadFolder } from '../uploads/core/dto/upload.dto';
 
 @Injectable()
 export class MenuUploadService {

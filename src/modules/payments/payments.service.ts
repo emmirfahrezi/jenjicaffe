@@ -18,9 +18,9 @@ import {
   TableStatus,
 } from '@prisma/client';
 import * as crypto from 'crypto';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { CafeUtil } from '@common/utils/cafe.util';
-import { AuditService } from '@modules/audit/audit.service';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { CafeUtil } from '../../common/utils/cafe.util';
+import { AuditService } from '../audit/audit.service';
 import { MidtransService } from './midtrans.service';
 import { MidtransWebhookDto } from './core/dto/midtrans-webhook.dto';
 

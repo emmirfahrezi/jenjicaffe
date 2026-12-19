@@ -1,12 +1,12 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { Station } from '@prisma/client';
-import { Public } from '@common/decorators/public.decorator';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { MenusService } from '@modules/menus/menus.service';
-import { TablesService } from '@modules/tables/tables.service';
-import { OrdersService } from '@modules/orders/orders.service';
-import { CreatePublicQrOrderDto } from '@modules/orders/core/dto/order.dto';
+import { Public } from '../../../../common/decorators/public.decorator';
+import { PrismaService } from '../../../../common/prisma/prisma.service';
+import { MenusService } from '../../../menus/menus.service';
+import { TablesService } from '../../../tables/tables.service';
+import { OrdersService } from '../../../orders/orders.service';
+import { CreatePublicQrOrderDto } from '../../../orders/core/dto/order.dto';
 
 @ApiTags('Public Web & SEO')
 @Controller({ path: 'public', version: '1' })

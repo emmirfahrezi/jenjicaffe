@@ -2,12 +2,12 @@ import { Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } 
 import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { AlertStatus, Station } from '@prisma/client';
 import { AiAlertsService } from '../../ai-alerts.service';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { GetUser } from '@common/decorators/get-user.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { GetUser } from '../../../../common/decorators/get-user.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
+import { JwtPayload } from '../../../auth/core/interfaces/jwt-payload.interface';
 
 @ApiTags('AI Stock Warning (BE -> Gemini AI)')
 @ApiBearerAuth()

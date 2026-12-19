@@ -1,6 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { MenuUploadService } from './menu-upload.service';
-import { UploadFolder } from '@modules/uploads/core/dto/upload.dto';
+import { UploadFolder } from '../uploads/core/dto/upload.dto';
 
 describe('MenuUploadService', () => {
   let service: MenuUploadService;

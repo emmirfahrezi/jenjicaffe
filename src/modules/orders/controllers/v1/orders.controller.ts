@@ -19,12 +19,12 @@ import {
   MoveTableDto,
   PayOrderDto,
 } from '../../core/dto/order.dto';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { PermissionsGuard } from '@common/guards/permissions.guard';
-import { Permissions } from '@common/decorators/permissions.decorator';
-import { GetUser } from '@common/decorators/get-user.decorator';
-import { PERMISSIONS } from '@common/constants/permissions.constant';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { JwtAuthGuard } from '../../../../common/guards/jwt-auth.guard';
+import { PermissionsGuard } from '../../../../common/guards/permissions.guard';
+import { Permissions } from '../../../../common/decorators/permissions.decorator';
+import { GetUser } from '../../../../common/decorators/get-user.decorator';
+import { PERMISSIONS } from '../../../../common/constants/permissions.constant';
+import { JwtPayload } from '../../../auth/core/interfaces/jwt-payload.interface';
 
 @ApiTags('POS Orders & Open Bill')
 @ApiBearerAuth()

@@ -5,10 +5,10 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { InventoryItemType, Prisma, Station, StockMovementType } from '@prisma/client';
-import { PrismaService } from '@common/prisma/prisma.service';
-import { AuditService } from '@modules/audit/audit.service';
-import { AiAlertsService } from '@modules/ai-alerts/ai-alerts.service';
-import { JwtPayload } from '@modules/auth/core/interfaces/jwt-payload.interface';
+import { PrismaService } from '../../common/prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
+import { AiAlertsService } from '../ai-alerts/ai-alerts.service';
+import { JwtPayload } from '../auth/core/interfaces/jwt-payload.interface';
 import {
   AdjustRawMaterialDto,
   CreateRawMaterialDto,
