@@ -9,7 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import express from 'express';
 import cookieParser = require('cookie-parser');
-import { AppModule } from '../src/app.module';
+import { AppModule } from '../dist/app.module';
 
 const server = express();
 let isAppReady = false;
